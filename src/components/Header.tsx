@@ -42,7 +42,7 @@ export function Header() {
             className="inline-flex items-center gap-2 rounded-lg bg-[var(--gold)] px-4 py-2.5 text-sm font-semibold text-[#141A16] no-underline transition-colors hover:bg-[var(--gold-d)]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download APK</span>
+            <span>Download Bingo 101</span>
           </a>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { CheckCircle2, Download, Search } from 'lucide-react';
+import { CheckCircle2, Search } from 'lucide-react';
 import { AFFILIATE_APK_URL } from '../data/slots';
 
 export function Hero() {
@@ -23,14 +23,6 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={AFFILIATE_APK_URL}
-              rel="nofollow sponsored noopener"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--gold)] px-5 py-3 text-sm font-semibold text-[#141A16] no-underline transition-colors hover:bg-[var(--gold-d)] sm:w-auto"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Bingo 101</span>
-            </a>
-            <a
               href="#games"
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0E6B38] px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#0B4F2B] sm:w-auto"
             >
@@ -38,10 +30,11 @@ export function Hero() {
               <span>Browse all slots</span>
             </a>
             <a
-              href="#get-app"
+              href={AFFILIATE_APK_URL}
+              rel="nofollow sponsored noopener"
               className="text-sm font-semibold text-[var(--green)] underline underline-offset-3"
             >
-              See install guide →
+              Already know what you want? Get the app →
             </a>
           </div>
         </div>
