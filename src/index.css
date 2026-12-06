@@ -39,8 +39,14 @@
 }
 
 html {
-  scroll-padding-top: 116px;
+  scroll-padding-top: 76px;
   scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 116px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
