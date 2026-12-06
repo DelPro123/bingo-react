@@ -14,8 +14,8 @@ export function Hero() {
           </h1>
           <p className="mt-4.5 mb-3 max-w-[560px] text-[17px]">
             Browse the slot games available in the Bingo 101 app. From Lucky
-            Gems 500 to Power of the Kraken, Bingo 101 brings together the most
-            popular slots in one place. Find a game you like before you
+            Gems 500 to Power of the Kraken I, Bingo 101 brings together the
+            most popular slots in one place. Find a game you like before you
             download. Already playing? See what’s new this month.
           </p>
           <p className="mb-6 text-[13px] text-[var(--muted)]">

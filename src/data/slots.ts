@@ -12,12 +12,16 @@ export type SlotTheme =
   | 'Hollywood';
 export type SortOption = 'pop' | 'new' | 'az';
 
+export type VolatilityLevel = 'Low' | 'Medium' | 'High';
+
 export interface SlotGame {
   id: string;
   name: string;
   provider: string;
   type: SlotType;
   theme: Exclude<SlotTheme, ''> | '';
+  volatility: VolatilityLevel;
+  cashbackWin: string;
   features: string[];
   badge?: 'Popular' | 'New';
   popularity: number;
@@ -25,6 +29,13 @@ export interface SlotGame {
   overview: string;
   specs: string;
   image: string;
+}
+
+export interface ExtendedCatalogGame {
+  name: string;
+  provider: string;
+  volatility: VolatilityLevel;
+  cashbackWin?: string;
 }
 
 export const SLOT_TYPES: SlotFilterType[] = [
@@ -53,10 +64,12 @@ export const BEST_FOR_BY_TYPE: Record<SlotType, string> = {
 export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'power-of-the-kraken',
-    name: 'Power of the Kraken',
-    provider: 'Microgaming',
+    name: 'Power of the Kraken I',
+    provider: 'Uonoplay',
     type: 'Video slots',
     theme: 'Mythology',
+    volatility: 'Low',
+    cashbackWin: '5,000x',
     features: ['Bonus round', 'Free spins'],
     badge: 'Popular',
     popularity: 10,
@@ -69,9 +82,11 @@ export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'lucky-gems-500',
     name: 'Lucky Gems 500',
-    provider: 'Pragmatic Play',
+    provider: 'Uonoplay',
     type: 'Video slots',
     theme: 'Ancient',
+    volatility: 'High',
+    cashbackWin: '10,000x',
     features: ['Free spins', 'Multiplier'],
     badge: 'New',
     popularity: 9,
@@ -84,9 +99,11 @@ export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'fortune-gems-500',
     name: 'Fortune Gems 500',
-    provider: 'JILI',
+    provider: 'Uonoplay',
     type: 'Video slots',
     theme: 'Ancient',
+    volatility: 'High',
+    cashbackWin: '12,500x',
     features: ['Multiplier', 'Bonus round'],
     popularity: 8,
     dateOrder: 6,
@@ -97,9 +114,11 @@ export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'jungle-delight',
     name: 'Jungle Delight',
-    provider: 'PG Soft',
+    provider: 'Uonoplay',
     type: 'Themed',
     theme: 'Fantasy',
+    volatility: 'Medium',
+    cashbackWin: '6,000x',
     features: ['Free spins'],
     badge: 'New',
     popularity: 7,
@@ -112,9 +131,11 @@ export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'coin-volcano',
     name: 'Coin Volcano',
-    provider: '3 Oaks Gaming',
+    provider: 'Uonoplay',
     type: 'Jackpot',
     theme: 'Fantasy',
+    volatility: 'Low',
+    cashbackWin: '4,500x',
     features: ['Hold and Win', 'Jackpot'],
     badge: 'Popular',
     popularity: 9,
@@ -127,9 +148,11 @@ export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'fortune-gems-iv',
     name: 'Fortune Gems IV',
-    provider: 'JILI',
+    provider: 'Uonoplay',
     type: 'Video slots',
     theme: 'Mythology',
+    volatility: 'High',
+    cashbackWin: '5,000x',
     features: ['Multiplier', 'Free spins'],
     popularity: 6,
     dateOrder: 8,
@@ -140,9 +163,11 @@ export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'poker-kingdom',
     name: 'Poker Kingdom',
-    provider: 'PG Soft',
+    provider: 'Uonoplay',
     type: 'Classic',
     theme: '',
+    volatility: 'High',
+    cashbackWin: '10,000x',
     features: ['Simple play', 'Bonus round'],
     popularity: 5,
     dateOrder: 3,
@@ -153,9 +178,11 @@ export const SLOT_GAMES: SlotGame[] = [
   {
     id: 'pinata-wins',
     name: 'Pinata Wins',
-    provider: 'PG Soft',
+    provider: 'Uonoplay',
     type: 'Themed',
     theme: 'Indian & festivals',
+    volatility: 'Low',
+    cashbackWin: '5,000x',
     features: ['Free spins', 'Multiplier'],
     badge: 'New',
     popularity: 6,
@@ -166,24 +193,28 @@ export const SLOT_GAMES: SlotGame[] = [
   },
   {
     id: 'super-ace',
-    name: 'Super Ace',
-    provider: 'JILI',
+    name: 'Super Ace I',
+    provider: 'Uonoplay',
     type: 'Classic',
     theme: '',
+    volatility: 'High',
+    cashbackWin: '25,000x',
     features: ['Multiplier'],
     badge: 'Popular',
     popularity: 8,
     dateOrder: 2,
-    overview: 'Card-style slot with a joker crown and multipliers up to 1500x.',
+    overview: 'Card-style slot with a joker crown and high cashback win potential.',
     specs: 'See the game inside the app',
     image: '/images/super-ace.webp',
   },
   {
     id: 'wild-bandito',
     name: 'Wild Bandito',
-    provider: 'PG Soft',
+    provider: 'Uonoplay',
     type: 'Themed',
     theme: 'Hollywood',
+    volatility: 'Medium',
+    cashbackWin: '7,500x',
     features: ['Wild symbols', 'Bonus round'],
     popularity: 5,
     dateOrder: 7,
@@ -191,6 +222,31 @@ export const SLOT_GAMES: SlotGame[] = [
     specs: 'See the game inside the app',
     image: '/images/wild-bandito.webp',
   },
+];
+
+export const MORE_UONOPLAY_GAMES: ExtendedCatalogGame[] = [
+  {
+    name: 'Lucky Gems 1000',
+    provider: 'Uonoplay',
+    volatility: 'High',
+    cashbackWin: '10,000x',
+  },
+  { name: 'Uono Aviator2', provider: 'Uonoplay', volatility: 'High' },
+  { name: 'Uono Hammer', provider: 'Uonoplay', volatility: 'High' },
+  { name: 'Roar Of Flames', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'The Chronosphere', provider: 'Uonoplay', volatility: 'High' },
+  { name: 'Pinata Frenzy', provider: 'Uonoplay', volatility: 'High' },
+  { name: 'Fortunate Jaguar', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Wild Bounty Showdown', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Dragons Treasure Quest', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Symbiote', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Lion Saga Odyssey', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Gemstones Gold', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Super Ace II', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'The Crypt', provider: 'Uonoplay', volatility: 'High' },
+  { name: 'Casino Night', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Marvelous Gems', provider: 'Uonoplay', volatility: 'Low' },
+  { name: 'Super 777', provider: 'Uonoplay', volatility: 'Low' },
 ];
 
 export const WHATS_NEW_LOG = [
@@ -313,7 +369,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Which Bingo 101 slot is best for beginners?',
     answer:
-      'Start with a classic or low-volatility slot such as Super Ace or Poker Kingdom. They have simple rules and frequent small wins.',
+      'Start with a low-volatility or classic slot such as Power of the Kraken I, Coin Volcano or Pinata Wins. They have straightforward mechanics and steadier small wins.',
   },
   {
     question: 'How do I get free spins in Bingo 101?',

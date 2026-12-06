@@ -1,6 +1,7 @@
-import { ChevronRight, Clock, Search } from 'lucide-react';
-import { useMemo } from 'react';
+import { ChevronDown, ChevronRight, Search, Sparkles } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import {
+  MORE_UONOPLAY_GAMES,
   SLOT_GAMES,
   SLOT_THEMES,
   SLOT_TYPES,
@@ -34,6 +35,8 @@ export function GameDirectory({
   onTypeChange,
   onSelectGame,
 }: GameDirectoryProps) {
+  const [showAllExtended, setShowAllExtended] = useState(false);
+
   const filteredGames = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
@@ -56,6 +59,27 @@ export function GameDirectory({
       return b.popularity - a.popularity;
     });
   }, [searchQuery, selectedTheme, sortBy, selectedType]);
+
+  const filteredExtendedGames = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (selectedType !== 'All games' || selectedTheme) {
+      return [];
+    }
+    const list = MORE_UONOPLAY_GAMES.filter((game) => {
+      if (!query) return true;
+      return `${game.name} ${game.provider}`.toLowerCase().includes(query);
+    });
+    if (sortBy === 'az') {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }, [searchQuery, selectedTheme, selectedType, sortBy]);
+
+  const isSearching = searchQuery.trim().length > 0;
+  const visibleExtendedGames =
+    isSearching || showAllExtended
+      ? filteredExtendedGames
+      : filteredExtendedGames.slice(0, 6);
 
   const handleClearFilters = () => {
     onSearchChange('');
@@ -182,10 +206,26 @@ export function GameDirectory({
                     {game.name}
                   </h3>
                   {game.provider && (
-                    <small className="text-xs text-[var(--muted)]">
+                    <small className="text-xs font-medium text-[var(--muted)]">
                       {game.provider}
                     </small>
                   )}
+
+                  <dl className="my-1 space-y-1 rounded-lg border border-[var(--line)] bg-[var(--sage)] px-2.5 py-2 text-[12px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <dt className="text-[var(--muted)]">Volatility</dt>
+                      <dd className="m-0 font-semibold text-[var(--ink)]">
+                        {game.volatility}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <dt className="text-[var(--muted)]">Cashback Win</dt>
+                      <dd className="m-0 font-semibold text-[var(--green)]">
+                        {game.cashbackWin}
+                      </dd>
+                    </div>
+                  </dl>
+
                   <div className="flex flex-wrap gap-1.5">
                     {game.features.map((feature) => (
                       <span
@@ -208,7 +248,7 @@ export function GameDirectory({
               </article>
             ))}
           </div>
-        ) : (
+        ) : filteredExtendedGames.length === 0 ? (
           <div className="rounded-[10px] border border-dashed border-[var(--line)] bg-[var(--card)] p-7 text-center">
             <p className="mb-3">
               No slot matches your search. Clear the filters or try another name.
@@ -221,36 +261,175 @@ export function GameDirectory({
               Clear filters
             </button>
           </div>
+        ) : null}
+
+        {filteredExtendedGames.length > 0 && (
+          <div className="mt-7 overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--card)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] px-4.5 py-3.5">
+              <div>
+                <h3 className="text-base font-semibold text-[var(--ink)]">
+                  More Uonoplay Games in Bingo 101
+                </h3>
+                <p className="m-0 text-xs text-[var(--muted)]">
+                  Additional Uonoplay titles available inside the Bingo 101 app
+                </p>
+              </div>
+              <span className="rounded-md bg-[var(--mint)] px-2.5 py-1 text-xs font-semibold text-[var(--green)]">
+                {filteredExtendedGames.length} games
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[var(--line)] bg-[var(--sage)] text-xs font-semibold text-[var(--muted)] uppercase">
+                    <th scope="col" className="px-4.5 py-2.5">
+                      Game Name
+                    </th>
+                    <th scope="col" className="px-4.5 py-2.5">
+                      Provider
+                    </th>
+                    <th scope="col" className="px-4.5 py-2.5">
+                      Volatility
+                    </th>
+                    <th scope="col" className="px-4.5 py-2.5 text-right">
+                      Cashback Win
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleExtendedGames.map((item, idx) => (
+                    <tr
+                      key={item.name}
+                      className={
+                        idx < visibleExtendedGames.length - 1
+                          ? 'border-b border-[var(--line)]'
+                          : ''
+                      }
+                    >
+                      <th
+                        scope="row"
+                        className="px-4.5 py-2.5 font-semibold text-[var(--ink)]"
+                      >
+                        {item.name}
+                      </th>
+                      <td className="px-4.5 py-2.5 text-[var(--muted)]">
+                        {item.provider}
+                      </td>
+                      <td className="px-4.5 py-2.5">
+                        <span
+                          className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
+                            item.volatility === 'High'
+                              ? 'bg-[var(--cream)] text-[#8a6a00] dark:text-[var(--gold)]'
+                              : 'bg-[var(--mint)] text-[var(--green)]'
+                          }`}
+                        >
+                          {item.volatility}
+                        </span>
+                      </td>
+                      <td className="px-4.5 py-2.5 text-right font-semibold text-[var(--ink)]">
+                        {item.cashbackWin ?? 'See in app'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {!isSearching && filteredExtendedGames.length > 6 && (
+              <div className="border-t border-[var(--line)] px-4.5 py-3 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllExtended((prev) => !prev)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--green)] hover:underline"
+                >
+                  <span>
+                    {showAllExtended
+                      ? 'Show fewer games'
+                      : `View all ${filteredExtendedGames.length} more Uonoplay games`}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${
+                      showAllExtended ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            )}
+          </div>
         )}
 
-        <div className="shadow-gold-offset mt-8.5 overflow-x-auto rounded-[10px] border border-[var(--ink)] bg-[var(--card)]">
-          <h3 className="flex items-center gap-2 px-4.5 pt-4 pb-1.5 text-base font-semibold text-[var(--ink)]">
-            <Clock className="h-4 w-4 text-[var(--green)]" aria-hidden="true" />
-            <span>What’s new</span>
-          </h3>
-          <table className="w-full border-collapse text-[13px] sm:text-sm">
-            <tbody>
-              {WHATS_NEW_LOG.map((row, idx) => (
-                <tr
-                  key={`${row.date}-${row.entry}`}
-                  className={
-                    idx < WHATS_NEW_LOG.length - 1
-                      ? 'border-b border-[var(--line)]'
-                      : ''
-                  }
-                >
-                  <th
-                    scope="row"
-                    className="w-[36%] px-4.5 py-2.5 text-left font-semibold text-[var(--ink)]"
+        {/* Eye-catching What's new highlight */}
+        <div className="shadow-gold-offset mt-8.5 overflow-hidden rounded-[12px] border-2 border-[var(--gold)] bg-[var(--card)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#073A1F] via-[#0B4F2B] to-[#0E6B38] px-4.5 py-3.5 text-white">
+            <h3 className="flex items-center gap-2 text-base font-bold text-white">
+              <span className="grid h-7 w-7 place-items-center rounded-md bg-[var(--gold)] text-[#141A16]">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span>What’s new</span>
+            </h3>
+            <span className="rounded-md bg-[var(--gold)] px-2.5 py-1 text-[11px] font-bold tracking-wider text-[#141A16] uppercase">
+              Nov 2026 Update
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-[13px] sm:text-sm">
+              <tbody>
+                {WHATS_NEW_LOG.map((row, idx) => (
+                  <tr
+                    key={`${row.date}-${row.entry}`}
+                    className={
+                      idx < WHATS_NEW_LOG.length - 1
+                        ? 'border-b border-[var(--line)]'
+                        : ''
+                    }
                   >
-                    {row.date}
-                  </th>
-                  <td className="px-4.5 py-2.5 text-left">{row.entry}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                    <th
+                      scope="row"
+                      className="w-[28%] px-4.5 py-3 text-left font-bold text-[var(--green)] sm:w-[24%]"
+                    >
+                      {row.date}
+                    </th>
+                    <td className="px-4.5 py-3 text-left font-medium text-[var(--ink)]">
+                      {row.entry}
+                    </td>
+                    <td className="px-4.5 py-3 text-right">
+                      <span className="inline-block rounded-md bg-[var(--mint)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--green)] uppercase">
+                        New
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
+
+        {/* Mini content block below games section */}
+        <article
+          id="uono-play"
+          className="mt-8.5 rounded-[10px] border border-[var(--line)] border-t-4 border-t-[var(--green)] bg-[var(--card)] p-6 sm:p-7"
+        >
+          <span className="mb-2 block text-[11px] font-bold tracking-[0.1em] text-[var(--green)] uppercase">
+            Game provider
+          </span>
+          <h2 className="mb-3 text-[clamp(1.35rem,2.5vw,1.75rem)]">
+            About Uono Play and Game
+          </h2>
+          <p className="mb-3 max-w-[780px]">
+            Uono Play is the game provider behind the titles you play in the
+            Bingo 101 app. Every Uono game is made for mobile, with a lineup
+            that covers slots, flight games, multiplayer games, fishing games
+            and skill-based games.
+          </p>
+          <p className="mb-0 max-w-[780px]">
+            Slot games are particularly popular among Indian players. They
+            feature high-quality graphics, fast loading times, smooth gameplay,
+            and exciting features such as free spins in selected titles.
+          </p>
+        </article>
       </div>
     </section>
   );

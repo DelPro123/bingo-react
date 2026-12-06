@@ -77,6 +77,18 @@ export function GameModal({ game, onClose }: GameModalProps) {
             <dd className="m-0">{game.type}</dd>
 
             <dt className="mt-2 font-semibold text-[var(--ink)] sm:mt-0">
+              Volatility
+            </dt>
+            <dd className="m-0">{game.volatility}</dd>
+
+            <dt className="mt-2 font-semibold text-[var(--ink)] sm:mt-0">
+              Cashback Win
+            </dt>
+            <dd className="m-0 font-semibold text-[var(--green)]">
+              {game.cashbackWin}
+            </dd>
+
+            <dt className="mt-2 font-semibold text-[var(--ink)] sm:mt-0">
               Specs
             </dt>
             <dd className="m-0">{game.specs}</dd>
