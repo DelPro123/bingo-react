@@ -1,0 +1,6 @@
+{
+  "name": "Bingo 101 Slot",
+  "description": "Explore the wide range of slot games in the Bingo 101 app. Learn about free spins and find your game before you download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

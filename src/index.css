@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --forest: #0B4F2B;
+  --deep: #073A1F;
+  --green: #0E6B38;
+  --mint: #EBF5EE;
+  --gold: #F2C230;
+  --gold-d: #E0AE1B;
+  --cream: #FEF9E7;
+  --bg: #FFFFFF;
+  --sage: #F7FAF8;
+  --ink: #141A16;
+  --body: #4B5550;
+  --muted: #6B7570;
+  --line: #E2E8E4;
+  --card: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0F1612;
+    --sage: #131C17;
+    --card: #18231D;
+    --ink: #F1F5F2;
+    --body: #B6C1BA;
+    --muted: #92A098;
+    --line: #2A3830;
+    --mint: #1B2D23;
+    --cream: #26230F;
+    --green: #2FA25F;
+  }
+}
+
+html {
+  scroll-padding-top: 116px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.shadow-gold-offset {
+  box-shadow: 5px 5px 0 var(--gold);
+}
+
+.shadow-gold-dialog {
+  box-shadow: 6px 6px 0 var(--gold);
+}
+
+.hero-radial {
+  background: radial-gradient(ellipse 60% 70% at 80% 40%, var(--cream), transparent 70%), var(--bg);
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgba(7, 58, 31, 0.65);
+  backdrop-filter: blur(2px);
+}
