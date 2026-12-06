@@ -13,6 +13,18 @@ import {
   type SortOption,
 } from './data/slots';
 
+const THEME_STORAGE_KEY = 'bingo101-theme';
+
+function getInitialDarkMode(): boolean {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+  const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved === 'dark') return true;
+  if (saved === 'light') return false;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+}
+
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTheme, setSelectedTheme] = useState<SlotTheme>('');
@@ -20,6 +32,19 @@ export default function App() {
   const [selectedType, setSelectedType] = useState<SlotFilterType>('All games');
   const [activeGame, setActiveGame] = useState<SlotGame | null>(null);
   const [showMobileBar, setShowMobileBar] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(getInitialDarkMode);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
+
+  const toggleTheme = useCallback(() => {
+    setIsDark((prev) => {
+      const next = !prev;
+      window.localStorage.setItem(THEME_STORAGE_KEY, next ? 'dark' : 'light');
+      return next;
+    });
+  }, []);
 
   const openGame = useCallback((game: SlotGame, pushHash = true) => {
     setActiveGame(game);
@@ -67,7 +92,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--body)]">
-      <Header />
+      <Header isDark={isDark} onToggleTheme={toggleTheme} />
 
       <main id="top">
         <Hero />

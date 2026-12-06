@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -22,20 +23,18 @@
   --card: #FFFFFF;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0F1612;
-    --sage: #131C17;
-    --card: #18231D;
-    --ink: #F1F5F2;
-    --body: #B6C1BA;
-    --muted: #92A098;
-    --line: #2A3830;
-    --mint: #1B2D23;
-    --cream: #26230F;
-    --green: #2FA25F;
-  }
+:root.dark {
+  color-scheme: dark;
+  --bg: #0F1612;
+  --sage: #131C17;
+  --card: #18231D;
+  --ink: #F1F5F2;
+  --body: #B6C1BA;
+  --muted: #92A098;
+  --line: #2A3830;
+  --mint: #1B2D23;
+  --cream: #26230F;
+  --green: #2FA25F;
 }
 
 html {
@@ -99,6 +98,6 @@ details > summary::-webkit-details-marker {
 }
 
 dialog::backdrop {
-  background: rgba(7, 58, 31, 0.65);
+  background: rgba(7, 58, 31, 0.72);
   backdrop-filter: blur(2px);
 }

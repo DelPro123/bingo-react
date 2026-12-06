@@ -1,4 +1,4 @@
-import { Download, Menu, Search, X } from 'lucide-react';
+import { Download, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { AFFILIATE_APK_URL } from '../data/slots';
@@ -15,7 +15,12 @@ const NAV_LINKS = [
   { href: '#responsible', label: 'Responsible gaming' },
 ];
 
-export function Header() {
+interface HeaderProps {
+  isDark: boolean;
+  onToggleTheme: () => void;
+}
+
+export function Header({ isDark, onToggleTheme }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -75,6 +80,19 @@ export function Header() {
             </a>
             <button
               type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--card)] text-[var(--ink)] transition-colors hover:border-[var(--green)] md:inline-flex"
+            >
+              {isDark ? (
+                <Sun className="h-4.5 w-4.5" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4.5 w-4.5" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
@@ -114,7 +132,7 @@ export function Header() {
               transition={{ duration: 0.2 }}
               onClick={() => setMenuOpen(false)}
               aria-hidden="true"
-              className="fixed inset-0 bg-[#073A1F]/60 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#073A1F]/65 backdrop-blur-[2px]"
             />
 
             <motion.aside
@@ -132,14 +150,36 @@ export function Header() {
                 <span className="font-serif text-base font-bold text-[var(--ink)]">
                   Menu
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-lg border border-[var(--line)] text-[var(--ink)] transition-colors hover:bg-[var(--sage)]"
-                >
-                  <X className="h-4.5 w-4.5" aria-hidden="true" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    aria-label={
+                      isDark ? 'Switch to light mode' : 'Switch to dark mode'
+                    }
+                    className="inline-flex h-8.5 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--card)] px-2.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--sage)]"
+                  >
+                    {isDark ? (
+                      <>
+                        <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Light</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Dark</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-lg border border-[var(--line)] text-[var(--ink)] transition-colors hover:bg-[var(--sage)]"
+                  >
+                    <X className="h-4.5 w-4.5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               <nav
