@@ -96,7 +96,7 @@ export function GameDirectory({
             Game directory
           </span>
           <h2 className="text-[clamp(1.5rem,3vw,2.1rem)]">
-            Bingo 101 Slots – Game Directory
+            Bingo 101 Slot - Game Directory
           </h2>
           <p className="mt-3">
             From Indian culture, mythology and festivals to ancient
